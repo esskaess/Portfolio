@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Голярня — Чоловічий простір краси та стилю</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- СКИДАННЯ ТА ЗМІННІ ---------- */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --obsidian: #1A1A1A;
+      --gold: #D4AF37;
+      --gold-light: #f5d76e;
+      --off-white: #F5F5F5;
+      --gray-300: #bdbdbd;
+      --gray-700: #444444;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--obsidian);
+      color: var(--off-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; object-fit: cover; }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       ПРОГРЕС-БАР СКРОЛУ (додано)
+       ============================================================ */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+      z-index: 2000;
+      transition: width 0.05s linear;
+    }
+
+    /* ---------- ЗАГОЛОВКИ ---------- */
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--off-white);
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    /* Золота лінія тепер «виростає» (додано) */
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 3px;
+      background-color: var(--gold);
+      transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+    }
+    .section-title.active::after {
+      width: 60px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.85rem;
+      transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+      background: transparent;
+    }
+    .btn:hover {
+      background-color: var(--gold);
+      color: var(--obsidian);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- ШАПКА (з ефектом зменшення) ---------- */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.2rem 0;
+      background: linear-gradient(to bottom, rgba(26,26,26,0.95), rgba(26,26,26,0.8));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--gray-700);
+      transition: padding 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+    }
+    .header.scrolled {
+      padding: 0.6rem 0;
+      background: rgba(26,26,26,0.98);
+      border-bottom-color: var(--gold);
+    }
+
+    .header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .logo span { color: var(--off-white); font-weight: 300; }
+
+    .nav-list { display: flex; gap: 2rem; }
+
+    .nav-list a {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gray-300);
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-list a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-list a:hover { color: var(--gold); }
+    .nav-list a:hover::after { width: 100%; }
+
+    .nav-toggle { display: none; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+      z-index: 1100;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background-color: var(--off-white);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 1rem;
+    }
+
+    /* Поява елементів Hero при завантаженні (додано) */
+    .hero-content > * {
+      opacity: 0;
+      animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-content > *:nth-child(1) { animation-delay: 0.3s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.5s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.7s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      color: var(--off-white);
+    }
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 300;
+      color: var(--gray-300);
+      margin-bottom: 2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ---------- ПРО НАС ---------- */
+    .about { padding: 6rem 0; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-img {
+      border: 1px solid var(--gray-700);
+      padding: 0.5rem;
+    }
+    .about-img img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      filter: grayscale(30%);
+      transition: filter 0.5s;
+    }
+    .about-img img:hover { filter: grayscale(0%); }
+
+    .about-text h2 {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+    }
+    .about-text p {
+      color: var(--gray-300);
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+
+    /* ---------- ПОСЛУГИ ---------- */
+    .services {
+      padding: 6rem 0;
+      background-color: #151515;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--obsidian);
+      border: 1px solid var(--gray-700);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+      height: 100%;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+    }
+    .service-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--off-white);
+    }
+    .service-card .price {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--gray-300);
+      font-weight: 300;
+    }
+
+    /* ---------- МАЙСТРИ ---------- */
+    .team { padding: 6rem 0; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .team-card { text-align: center; }
+    .team-card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: filter 0.5s;
+      margin-bottom: 1rem;
+    }
+    .team-card:hover img { filter: grayscale(0%); }
+    .team-card h4 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--off-white);
+    }
+    .team-card span {
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ---------- ГАЛЕРЕЯ ---------- */
+    .gallery {
+      padding: 6rem 0;
+      background-color: #151515;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .gallery-item { overflow: hidden; }
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: opacity 0.3s, transform 0.5s ease;
+      cursor: pointer;
+    }
+    .gallery-item:hover img {
+      opacity: 0.8;
+      transform: scale(1.04);
+    }
+
+    /* ---------- КОНТАКТИ / ПІДВАЛ ---------- */
+    .footer {
+      padding: 4rem 0 2rem;
+      border-top: 1px solid var(--gray-700);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    .footer-col p, .footer-col a {
+      color: var(--gray-300);
+      font-size: 0.9rem;
+      font-weight: 300;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .footer-col a { transition: color 0.3s; }
+    .footer-col a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--gray-700);
+      font-size: 0.8rem;
+      color: var(--gray-700);
+    }
+
+    /* ============================================================
+       АНІМАЦІЇ ПОЯВИ ПРИ СКРОЛІ (додано)
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition:
+        opacity   0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.reveal-left  { transform: translateX(-60px); }
+    .reveal.reveal-right { transform: translateX(60px); }
+    .reveal.reveal-scale { transform: scale(0.92); }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) translateX(0) scale(1);
+    }
+
+    /* Каскадна поява елементів усередині .stagger */
+    .stagger > .reveal:nth-child(1) { transition-delay: 0.05s; }
+    .stagger > .reveal:nth-child(2) { transition-delay: 0.15s; }
+    .stagger > .reveal:nth-child(3) { transition-delay: 0.25s; }
+    .stagger > .reveal:nth-child(4) { transition-delay: 0.35s; }
+    .stagger > .reveal:nth-child(5) { transition-delay: 0.45s; }
+    .stagger > .reveal:nth-child(6) { transition-delay: 0.55s; }
+
+    /* Повага до налаштувань доступності */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hero-content > * {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+      .section-title::after {
+        width: 60px !important;
+        transition: none !important;
+      }
+      .scroll-progress { display: none; }
+    }
+
+    /* ---------- АДАПТИВ ---------- */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-img img { height: 350px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: var(--obsidian);
+        border-left: 1px solid var(--gray-700);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: right 0.4s ease;
+        z-index: 1050;
+      }
+      .nav-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 2.5rem;
+      }
+      .nav-list a { font-size: 1.1rem; }
+
+      .nav-toggle:checked ~ .nav { right: 0; }
+      .nav-toggle:checked ~ .hamburger span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .nav-toggle:checked ~ .hamburger span:nth-child(2) { opacity: 0; }
+      .nav-toggle:checked ~ .hamburger span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .gallery-item img { height: 180px; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item img { height: 220px; }
+      .hero { min-height: 500px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ПРОГРЕС-БАР -->
+  <div class="scroll-progress" id="progress"></div>
+
+  <!-- ШАПКА -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="#" class="logo">Голярня <span>· Київ</span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+      <label for="nav-toggle" class="hamburger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </label>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="#about">Про нас</a></li>
+          <li><a href="#services">Послуги</a></li>
+          <li><a href="#team">Майстри</a></li>
+          <li><a href="#gallery">Галерея</a></li>
+          <li><a href="#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Точність у деталях.<br><span>Класика назавжди.</span></h1>
+      <p>Чоловічий простір краси та стилю</p>
+      <a href="#contacts" class="btn">Записатися</a>
+    </div>
+  </section>
+
+  <!-- ПРО НАС -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title reveal">Про нас</h2>
+      <div class="about-grid">
+        <div class="about-img reveal reveal-left">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=800&auto=format&fit=crop" alt="Інтер'єр Голярні">
+        </div>
+        <div class="about-text reveal reveal-right">
+          <h2>Більше, ніж стрижка</h2>
+          <p>«Голярня» — це простір, де класичні традиції гоління та стрижки поєднуються з сучасним ритмом Києва. Ми не просто створюємо зачіску — ми створюємо ритуал.</p>
+          <p>Кожне крісло — це окремий світ: шкіра, дерево, метал і світло, налаштовані на те, щоб ви вийшли звідси іншою людиною. Впевненою. Зібраною. Своєю.</p>
+          <p>Ми працюємо лише з перевіреними інструментами та приділяємо час кожному етапу — від діагностики до фінальної укладки.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОСЛУГИ -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2 class="section-title reveal">Послуги</h2>
+      <div class="services-grid stagger">
+        <div class="reveal">
+          <div class="service-card">
+            <h3>Чоловіча стрижка</h3>
+            <div class="price">350 ₴</div>
+            <p>Консультація, миття, стрижка, укладка. Форма, що тримається.</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="service-card">
+            <h3>Королівське гоління</h3>
+            <div class="price">250 ₴</div>
+            <p>Гарячий рушник, небезпечна бритва, олії та бальзами. Ритуал у чистому вигляді.</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="service-card">
+            <h3>Оформлення бороди</h3>
+            <div class="price">200 ₴</div>
+            <p>Контур, форма, текстура. Борода, яка працює на вас.</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="service-card">
+            <h3>Батько + син</h3>
+            <div class="price">600 ₴</div>
+            <p>Дві стрижки, два крісла, одна традиція. Передавайте стиль у спадок.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- МАЙСТРИ -->
+  <section class="team" id="team">
+    <div class="container">
+      <h2 class="section-title reveal">Майстри</h2>
+      <div class="team-grid stagger">
+        <div class="team-card reveal">
+          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=600&auto=format&fit=crop" alt="Майстер Марко">
+          <h4>Марко</h4>
+          <span>Провідний барбер</span>
+        </div>
+        <div class="team-card reveal">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=600&auto=format&fit=crop" alt="Майстер Олексій">
+          <h4>Олексій</h4>
+          <span>Спеціаліст з бороди</span>
+        </div>
+        <div class="team-card reveal">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=600&auto=format&fit=crop" alt="Майстер Данило">
+          <h4>Данило</h4>
+          <span>Класичні стрижки</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГАЛЕРЕЯ -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <h2 class="section-title reveal">Атмосфера</h2>
+      <div class="gallery-grid stagger">
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=800&auto=format&fit=crop" alt="Голярня">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=800&auto=format&fit=crop" alt="Процес стрижки">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=800&auto=format&fit=crop" alt="Інструменти барбера">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=800&auto=format&fit=crop" alt="Майстер за роботою">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=800&auto=format&fit=crop" alt="Деталі інтер'єру">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=800&auto=format&fit=crop" alt="Гоління">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПІДВАЛ / КОНТАКТИ -->
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid stagger">
+        <div class="footer-col reveal">
+          <h4>Голярня</h4>
+          <p>Точність у деталях. Класика назавжди.</p>
+        </div>
+        <div class="footer-col reveal">
+          <h4>Адреса</h4>
+          <p>Київ, вул. Хрещатик, 22</p>
+          <p>Щодня: 10:00 — 22:00</p>
+        </div>
+        <div class="footer-col reveal">
+          <h4>Контакти</h4>
+          <p><a href="tel:+380441234567">+380 (44) 123-45-67</a></p>
+          <p><a href="mailto:hello@golyarnya.ua">hello@golyarnya.ua</a></p>
+          <p><a href="#">Telegram</a> · <a href="#">Instagram</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Голярня. Усі права захищені.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       1. ПРОГРЕС-БАР СКРОЛУ
+       ============================================================ */
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const total = doc.scrollHeight - doc.clientHeight;
+      const percent = total > 0 ? (doc.scrollTop / total) * 100 : 0;
+      progress.style.width = percent + '%';
+    }, { passive: true });
+
+    /* ============================================================
+       2. ЗМЕНШЕННЯ ШАПКИ ПРИ ПРОКРУТЦІ
+       ============================================================ */
+    const header = document.getElementById('header');
+    const onScrollHeader = () => {
+      if (window.scrollY > 60) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScrollHeader, { passive: true });
+    onScrollHeader();
+
+    /* ============================================================
+       3. ПАРАЛАКС ФОНУ HERO
+       ============================================================ */
+    const hero = document.querySelector('.hero');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY < window.innerHeight) {
+        hero.style.backgroundPositionY = (window.scrollY * 0.3) + 'px';
+      }
+    }, { passive: true });
+
+    /* ============================================================
+       4. ПОЯВА БЛОКІВ ПРИ СКРОЛІ (IntersectionObserver)
+       ============================================================ */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -60px 0px'
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

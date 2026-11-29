@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новоселиця — місто на Пруті | Чернівецька область</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --yellow: #facc15;
+            --yellow-soft: #fef9c3;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: var(--light);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Анімації ===== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.2); }
+            50% { box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ===== Шапка ===== */
+        header {
+            position: relative;
+            background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 50%, #fefce8 100%);
+            padding: 70px 0 50px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .coat-of-arms {
+            width: 72px;
+            height: auto;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.2));
+            animation: fadeIn 1s ease both;
+        }
+
+        header h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--dark);
+            margin-bottom: 10px;
+            animation: fadeUp 0.9s ease 0.15s both;
+        }
+
+        header h1 span {
+            background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header .subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--gray);
+            font-weight: 400;
+            animation: fadeUp 0.9s ease 0.3s both;
+        }
+
+        .header-divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--yellow), var(--blue));
+            border-radius: 2px;
+            margin: 22px auto 0;
+            animation: fadeUp 0.9s ease 0.45s both;
+        }
+
+        /* ===== Навігація ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: box-shadow var(--transition);
+        }
+
+        nav.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 6px 12px;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            font-size: 0.92rem;
+            border-radius: 8px;
+            transition: all var(--transition);
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 24px;
+            height: 2px;
+            background: var(--blue);
+            border-radius: 1px;
+            transition: transform var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--blue);
+            background: var(--blue-soft, #eff6ff);
+        }
+
+        nav ul li a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        /* ===== Основний контент ===== */
+        main {
+            padding: 50px 0 80px;
+        }
+
+        section {
+            margin-bottom: 48px;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px 44px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow var(--transition);
+        }
+
+        section:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--dark);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        section h2::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 28px;
+            background: linear-gradient(180deg, var(--blue), var(--yellow));
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        section p {
+            margin-bottom: 16px;
+            color: #334155;
+            font-size: 1.02rem;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #fefce8, #fef9c3);
+            border-left: 4px solid var(--yellow);
+            padding: 18px 22px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 24px 0;
+            font-size: 1rem;
+            color: #713f12;
+            line-height: 1.7;
+        }
+
+        /* ===== Галерея ===== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin: 28px 0 8px;
+        }
+
+        .gallery figure {
+            position: relative;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: #f1f5f9;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition), box-shadow var(--transition);
+            cursor: pointer;
+        }
+
+        .gallery figure:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery figure:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery figcaption {
+            padding: 14px 18px;
+            font-size: 0.88rem;
+            color: var(--gray);
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* ===== Інфо-картки ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin: 24px 0;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #eff6ff, #f8fafc);
+            border-radius: var(--radius-sm);
+            padding: 22px 20px;
+            border: 1px solid #e2e8f0;
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .info-card strong {
+            display: block;
+            color: var(--blue);
+            font-size: 1.02rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .info-card span {
+            font-size: 0.95rem;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+
+        /* ===== Підвал ===== */
+        footer {
+            background: var(--dark);
+            color: #94a3b8;
+            text-align: center;
+            padding: 36px 20px;
+            font-size: 0.9rem;
+            line-height: 1.9;
+        }
+
+        footer a {
+            color: var(--yellow);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition);
+        }
+
+        footer a:hover {
+            color: #fde047;
+        }
+
+        /* ===== Адаптивність ===== */
+        @media (max-width: 768px) {
+            header { padding: 48px 0 36px; }
+            section { padding: 28px 22px; }
+            section h2 { font-size: 1.45rem; }
+            nav ul { gap: 0; }
+            nav ul li a { padding: 10px 14px; font-size: 0.84rem; }
+            .gallery img { height: 190px; }
+            .info-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .gallery { grid-template-columns: 1fr; }
+            section h2 { font-size: 1.3rem; }
+        }
+
+        /* Повага до налаштувань зменшення руху */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal, .reveal-left, .reveal-right {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="container header-content">
+            <img class="coat-of-arms"
+                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Novoselytsia_prapor.png/120px-Novoselytsia_prapor.png"
+                 alt="Символіка Новоселиці"
+                 loading="lazy"
+                 onerror="this.style.display='none'">
+            <h1>Ново<span>селиця</span></h1>
+            <p class="subtitle">Місто на Пруті · Чернівецька область · Буковина</p>
+            <div class="header-divider"></div>
+        </div>
+    </header>
+
+    <!-- Навігація -->
+    <nav id="navbar">
+        <div class="container">
+            <ul>
+                <li><a href="#history">Історія</a></li>
+                <li><a href="#geography">Географія</a></li>
+                <li><a href="#sights">Визначні місця</a></li>
+                <li><a href="#culture">Культура</a></li>
+                <li><a href="#info">Інфо</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Основний контент -->
+    <main class="container">
+
+        <!-- Історія -->
+        <section id="history" class="reveal">
+            <h2>Історія</h2>
+            <p>Новоселиця — місто в Чернівецькому районі Чернівецької області, адміністративний центр Новоселицької міської громади. Розташоване на лівому березі річки Прут, за 30 км від Чернівців, поблизу кордону з Молдовою та Румунією.</p>
+            <p>Перша письмова згадка про поселення датується <strong>1456 роком</strong>. Сучасну назву «Новоселиця» місто отримало з 1617 року. Тривалий час воно входило до складу Молдавського князівства, а з 1812 року — до Російської імперії. У XIX столітті місто швидко розвивалося завдяки залізниці та торгівлі.</p>
+            <div class="highlight">
+                Цікавий факт: до 1918 року поблизу Новоселиці сходилися кордони трьох імперій — Російської, Австро-Угорської та Румунської.
+            </div>
+            <p>З 1940 року Новоселиця — у складі УРСР, а з 1991 року — незалежної України. У 2020 році місто увійшло до новоутвореного Чернівецького району.</p>
+        </section>
+
+        <!-- Географія -->
+        <section id="geography" class="reveal">
+            <h2>Географія та населення</h2>
+            <p>Місто розташоване у лісостеповій зоні на лівому березі Пруту, у місці впадіння річки Рокитна. Відстань до обласного центру — 30 км, до кордону з Молдовою — 28 км, до кордону з Румунією — 12 км.</p>
+            <div class="info-grid">
+                <div class="info-card">
+                    <strong>Населення</strong>
+                    <span>7 399 осіб (2022)</span>
+                </div>
+                <div class="info-card">
+                    <strong>Площа</strong>
+                    <span>6,47 км²</span>
+                </div>
+                <div class="info-card">
+                    <strong>Національний склад</strong>
+                    <span>українці, молдовани, румуни</span>
+                </div>
+                <div class="info-card">
+                    <strong>Транспорт</strong>
+                    <span>Залізниця Чернівці—Київ, автошлях на Кишинів</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Визначні місця -->
+        <section id="sights" class="reveal">
+            <h2>Визначні місця</h2>
+            <p>У Новоселиці збереглося чимало пам’яток історії та архітектури. Найцікавішими об’єктами для відвідування є палац Гіжицьких, старовинний залізничний вокзал та церква Успіння.</p>
+
+            <div class="gallery">
+                <figure>
+                    <img src="https://cdn.karpaty.rocks/s3fs-public/photo/region/palac_gizhyckyh_novoselycya.jpg"
+                         alt="Палац Гіжицьких у Новоселиці"
+                         loading="lazy">
+                    <figcaption>Палац Гіжицьких (1820 р.) — пам’ятка архітектури національного значення</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhreUrCYC1jmVicCHMegUOhCPfMObFxn7jt-iDIg6H_pqim2YxZ7-9JSzJ6xJLRWoDBJZUAifFs_2ZJF40jNyktJjle0vT3ArumFas7AWHjxMBbiyPqeYoGaIxyedG5OWVYO0_PrmMrQ1A/s580/trip-impressions-ukraine-novoselicya-marshinc%D1%96-P1220654.JPG"
+                         alt="Залізничний вокзал Новоселиці"
+                         loading="lazy">
+                    <figcaption>Залізничний вокзал (1905 р.) — архітектурна пам’ятка</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Novoselytsia_-_Church.jpg"
+                         alt="Церква в Новоселиці"
+                         loading="lazy"
+                         onerror="this.src='https://placehold.co/600x400/e2e8f0/64748b?text=Церква+Успіння'">
+                    <figcaption>Церква Успіння Пресвятої Богородиці — духовна перлина міста</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Культура -->
+        <section id="culture" class="reveal">
+            <h2>Культура і спорт</h2>
+            <p>У Новоселиці працюють медичний коледж, гімназія, ліцей з історичним музеєм, дві дитячо-юнацькі спортивні школи, Будинок культури, музична та художня школи, бібліотеки.</p>
+            <p>Місто пишається творчими колективами: ансамблем «Тембр», оркестром «Мугурел», ансамблем танцю «Ватра» та дитячим колективом «Радість». Спортивне життя пов’язане з клубом «Колос» та велотрасою BMX, єдиною в Україні стандартною трасою для велоспорту.</p>
+        </section>
+
+        <!-- Інфо -->
+        <section id="info" class="reveal">
+            <h2>Корисна інформація</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <strong>Поштові індекси</strong>
+                    <span>60300—60306</span>
+                </div>
+                <div class="info-card">
+                    <strong>Телефонний код</strong>
+                    <span>+380 3733</span>
+                </div>
+                <div class="info-card">
+                    <strong>Залізнична станція</strong>
+                    <span>Новоселиця</span>
+                </div>
+                <div class="info-card">
+                    <strong>Автомагістраль</strong>
+                    <span>Чернівці—Кишинів</span>
+                </div>
+            </div>
+            <p>Місто має зручне транспортне сполучення з Чернівцями та Кишиневом. Для туристів цікавими будуть прогулянки центральною площею, огляд історичної забудови та відвідування палацу Гіжицьких.</p>
+        </section>
+
+    </main>
+
+    <!-- Підвал -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Новоселиця — місто на Пруті. Інформаційний сайт.</p>
+            <p>Фото: <a href="https://commons.wikimedia.org/wiki/Category:Novoselytsia" target="_blank" rel="noopener">Wikimedia Commons</a>, Karpaty.rocks, Trip-Impressions.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Плавна поява елементів при прокрутці
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -60px 0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Тінь на навігації при прокрутці
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 10);
+        }, { passive: true });
+
+        // Легкий паралакс для декоративних кіл у шапці
+        const header = document.querySelector('header');
+        window.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 768) return;
+            const x = (e.clientX / window.innerWidth - 0.5) * 12;
+            const y = (e.clientY / window.innerHeight - 0.5) * 12;
+            header.style.setProperty('--mx', x + 'px');
+            header.style.setProperty('--my', y + 'px');
+        }, { passive: true });
+    </script>
+</body>
+</html>
